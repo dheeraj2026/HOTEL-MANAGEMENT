@@ -1,0 +1,214 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class HotelFareCal {
+public:
+    int rt, s, p, t, a, rno;
+    string name, address, cindate, coutdate;
+
+    HotelFareCal(int rt = 0, int s = 0, int p = 0, int t = 0, int a = 1800, int rno = 101)
+        : rt(rt), s(s), p(p), t(t), a(a), rno(rno) 
+    {
+        cout << "\n\n***** WELCOME TO HEWING HOTEL *****\n";
+    }
+
+    void inputdata() {
+        cout << "\nEnter your name: ";
+        cin.ignore();
+        getline(cin, name);
+
+        cout << "Enter your address: ";
+        getline(cin, address);
+
+        cout << "Enter your check-in date: ";
+        getline(cin, cindate);
+
+        cout << "Enter your checkout date: ";
+        getline(cin, coutdate);
+
+        cout << "Your room no.: " << rno << "\n\n";
+    }
+
+    void roomrent() {
+        cout << "We have the following rooms for you:\n";
+        cout << "1. Type A ----> Rs 6000 per night\n";
+        cout << "2. Type B ----> Rs 5000 per night\n";
+        cout << "3. Type C ----> Rs 4000 per night\n";
+        cout << "4. Type D ----> Rs 3000 per night\n";
+
+        int choice, nights;
+        cout << "Enter Your Choice: ";
+        cin >> choice;
+        cout << "For how many nights did you stay: ";
+        cin >> nights;
+
+        switch (choice) {
+            case 1: 
+                cout << "You have opted for Room Type A\n";
+                s = 6000 * nights; break;
+            case 2:
+                cout << "You have opted for Room Type B\n";
+                s = 5000 * nights; break;
+            case 3:
+                cout << "You have opted for Room Type C\n";
+                s = 4000 * nights; break;
+            case 4:
+                cout << "You have opted for Room Type D\n";
+                s = 3000 * nights; break;
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+        cout << "Your room rent is = " << s << "\n\n";
+    }
+
+    void restaurantbill() {
+        cout << "***** RESTAURANT MENU *****\n";
+        cout << "1. Water ------> Rs 20\n";
+        cout << "2. Tea --------> Rs 10\n";
+        cout << "3. Breakfast --> Rs 90\n";
+        cout << "4. Lunch ------> Rs 110\n";
+        cout << "5. Dinner -----> Rs 150\n";
+        cout << "6. Exit\n";
+
+        int choice, qty;
+        while (true) {
+            cout << "Enter your choice: ";
+            cin >> choice;
+
+            if (choice == 6) break;
+
+            cout << "Enter quantity: ";
+            cin >> qty;
+
+            switch (choice) {
+                case 1: r += 20 * qty; break;
+                case 2: r += 10 * qty; break;
+                case 3: r += 90 * qty; break;
+                case 4: r += 110 * qty; break;
+                case 5: r += 150 * qty; break;
+                default: cout << "Invalid option\n";
+            }
+        }
+
+        cout << "Total Food Cost = Rs " << r << "\n\n";
+    }
+
+    void laundrybill() {
+        cout << "***** LAUNDRY MENU *****\n";
+        cout << "1. Shorts ------> Rs 3\n";
+        cout << "2. Trousers ----> Rs 4\n";
+        cout << "3. Shirt -------> Rs 5\n";
+        cout << "4. Jeans -------> Rs 6\n";
+        cout << "5. Girlsuit ----> Rs 8\n";
+        cout << "6. Exit\n";
+
+        int choice, qty;
+        while (true) {
+            cout << "Enter your choice: ";
+            cin >> choice;
+
+            if (choice == 6) break;
+
+            cout << "Enter quantity: ";
+            cin >> qty;
+
+            switch (choice) {
+                case 1: t += 3 * qty; break;
+                case 2: t += 4 * qty; break;
+                case 3: t += 5 * qty; break;
+                case 4: t += 6 * qty; break;
+                case 5: t += 8 * qty; break;
+                default: cout << "Invalid option\n";
+            }
+        }
+
+        cout << "Total Laundry Cost = Rs " << t << "\n\n";
+    }
+
+    void gamebill() {
+        cout << "***** GAME MENU *****\n";
+        cout << "1. Table Tennis ---> Rs 60 per hour\n";
+        cout << "2. Bowling --------> Rs 80 per hour\n";
+        cout << "3. Snooker --------> Rs 70 per hour\n";
+        cout << "4. Video Games ----> Rs 90 per hour\n";
+        cout << "5. Pool -----------> Rs 50 per hour\n";
+        cout << "6. Exit\n";
+
+        int choice, hr;
+        while (true) {
+            cout << "Enter your choice: ";
+            cin >> choice;
+
+            if (choice == 6) break;
+
+            cout << "Enter hours: ";
+            cin >> hr;
+
+            switch (choice) {
+                case 1: p += 60 * hr; break;
+                case 2: p += 80 * hr; break;
+                case 3: p += 70 * hr; break;
+                case 4: p += 90 * hr; break;
+                case 5: p += 50 * hr; break;
+                default: cout << "Invalid option\n";
+            }
+        }
+
+        cout << "Total Game Bill = Rs " << p << "\n\n";
+    }
+
+    void display() {
+        cout << "\n****** HOTEL BILL ******\n";
+        cout << "Customer Name: " << name << "\n";
+        cout << "Address: " << address << "\n";
+        cout << "Check-in Date: " << cindate << "\n";
+        cout << "Check-out Date: " << coutdate << "\n";
+        cout << "Room No: " << rno << "\n";
+
+        cout << "Room Rent: Rs " << s << "\n";
+        cout << "Food Bill: Rs " << r << "\n";
+        cout << "Laundry Bill: Rs " << t << "\n";
+        cout << "Game Bill: Rs " << p << "\n";
+
+        rt = s + r + t + p;
+
+        cout << "Subtotal: Rs " << rt << "\n";
+        cout << "Service Charges: Rs " << a << "\n";
+        cout << "Grand Total: Rs " << rt + a << "\n\n";
+
+        rno++; // Next customer gets next room
+    }
+};
+
+int main() {
+    HotelFareCal hotel;
+    int choice;
+
+    while (true) {
+        cout << "1. Enter Customer Data\n";
+        cout << "2. Calculate Room Rent\n";
+        cout << "3. Restaurant Bill\n";
+        cout << "4. Laundry Bill\n";
+        cout << "5. Game Bill\n";
+        cout << "6. Show Total Bill\n";
+        cout << "7. EXIT\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: hotel.inputdata(); break;
+            case 2: hotel.roomrent(); break;
+            case 3: hotel.restaurantbill(); break;
+            case 4: hotel.laundrybill(); break;
+            case 5: hotel.gamebill(); break;
+            case 6: hotel.display(); break;
+            case 7: return 0;
+            default: cout << "Invalid choice!\n";
+        }
+    }
+
+    return 0;
+}
